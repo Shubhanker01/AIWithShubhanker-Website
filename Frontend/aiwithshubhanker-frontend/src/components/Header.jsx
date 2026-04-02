@@ -12,13 +12,23 @@ function Header() {
                     <h1 className='font-bold sm:text-2xl text-lg'>AIwithShubhanker</h1>
                 </div>
                 <div className='flex justify-end items-center mr-8 sm:hidden'>
-                    <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="group flex h-10 w-10 flex-col items-center justify-center space-y-1.5 rounded-md border border-slate-700 bg-slate-900 transition-all hover:border-sky-400 focus:outline-none sm:hidden cursor-pointer">
+                    <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="fixed z-50 group flex h-10 w-10 flex-col items-center justify-center space-y-1.5 rounded-md border border-slate-700 bg-slate-900 transition-all hover:border-sky-400 focus:outline-none sm:hidden cursor-pointer">
+                        <div className="relative w-6 h-5">
+                            {/* Top Line */}
+                            <span className={`absolute block h-0.5 w-6 bg-slate-50 rounded-full transition-all duration-300 ease-in-out
+          ${isMenuOpen ? 'top-2 rotate-45' : 'top-0'}`}
+                            ></span>
 
-                        <span className="block h-0.5 w-6 rounded-full bg-slate-50 transition-all group-hover:bg-sky-400"></span>
+                            {/* Middle Line */}
+                            <span className={`absolute top-2 block h-0.5 w-6 bg-slate-50 rounded-full transition-all duration-200 ease-in-out
+          ${isMenuOpen ? 'opacity-0' : 'opacity-100'}`}
+                            ></span>
 
-                        <span className="block h-0.5 w-6 rounded-full bg-slate-50 transition-all group-hover:bg-sky-400"></span>
-
-                        <span className="block h-0.5 w-6 rounded-full bg-slate-50 transition-all group-hover:bg-sky-400"></span>
+                            {/* Bottom Line */}
+                            <span className={`absolute block h-0.5 w-6 bg-slate-50 rounded-full transition-all duration-300 ease-in-out
+          ${isMenuOpen ? 'top-2 -rotate-45' : 'top-4'}`}
+                            ></span>
+                        </div>
 
                     </button>
                 </div>
@@ -30,8 +40,9 @@ function Header() {
                     <div>About Me</div>
 
                 </div>
-                <MenuBar isOpen={isMenuOpen} setIsOpen={setIsMenuOpen} />
+
             </div>
+            <MenuBar isOpen={isMenuOpen} setIsOpen={setIsMenuOpen} />
         </>
     )
 }
