@@ -41,7 +41,7 @@ function MainContent() {
                             <div key={video} className="group cursor-pointer">
                                 <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-800 mb-4 shadow-lg ring-1 ring-slate-700 group-hover:ring-sky-500 transition-all">
                                     {/* Replace with your <iframe> or Thumbnail img */}
-                                    <iframe className='h-full w-full' src='https://youtu.be/Cf51y1w99X8' ></iframe>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/Cf51y1w99X8?si=MTQLRqaVyZDtEyp8" title="YouTube video player"  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
                                     <div className="flex items-center justify-center h-full text-slate-500">
                                         <span className="group-hover:scale-110 transition-transform text-4xl">▶️</span>
                                     </div>
