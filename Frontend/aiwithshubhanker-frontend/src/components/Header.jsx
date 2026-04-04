@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import MyImage from '../assets/logo.png'
 import MenuBar from './MenuBar'
+import { NavLink } from 'react-router'
 
 function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -34,10 +35,10 @@ function Header() {
                 </div>
 
                 <div className='sm:flex justify-end gap-10 items-center text-lg mr-8 hidden'>
-                    <div>Home</div>
-                    <div>Notes</div>
-                    <div>Blog</div>
-                    <div>About Me</div>
+                    <div><NavLink to="/" style={({isActive}) => ({color: isActive ? '#38BDF8' : '#F8FAFC'})}>Home</NavLink></div>
+                    <div><NavLink to="/notes" style={({isActive}) => ({color: isActive ? '#38BDF8' : '#F8FAFC'})}>Notes</NavLink></div>
+                    <div><NavLink to="/blog" style={({isActive}) => ({color: isActive ? '#38BDF8' : '#F8FAFC'})}>Blog</NavLink></div>
+                    <div><NavLink to="/about" style={({isActive}) => ({color: isActive ? '#38BDF8' : '#F8FAFC'})}>About Me</NavLink></div>
 
                 </div>
 
